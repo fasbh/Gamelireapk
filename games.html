@@ -1,0 +1,964 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamelireAPK - Все игры</title>
+    <meta name="description" content="Скачивайте проверенные APK файлы популярных мобильных игр бесплатно. Stick War Legacy, Zombie Tsunami и другие офлайн игры.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Плавающая кнопка Telegram -->
+    <a href="https://t.me/+i70Yw6pwUAxhMmY6" class="floating-telegram" target="_blank">
+        <i class="fab fa-telegram"></i> Telegram
+    </a>
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-gamepad"></i> GamelireAPK
+            </div>
+            <nav>
+          <a href="index.html"><i class="fas fa-home"></i> Главная</a>
+          <a href="games.html" class="active"><i class="fas fa-dice"></i> Игры</a>
+                <a href="about.html"><i class="fas fa-info-circle"></i> О нас</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+<section class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-dice"></i> Все игры</h1>
+        <p>Полная коллекция игр с модами для Android. Скачивайте бесплатно и играйте без интернета!</p>
+    </div>
+</section>
+
+    <!-- Фильтры и сортировка -->
+    <section class="container">
+        <div class="filters">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Поиск игр...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все игры</button>
+                <button class="filter-btn" data-filter="popular">Популярные</button>
+                <button class="filter-btn" data-filter="new">Новые</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Сетка с играми -->
+    <main class="container">
+        <h2>Популярные игры</h2>
+        
+        <div class="games-container" id="games-container">
+            <!-- Игры будут добавлены через JavaScript -->
+        </div>
+        
+        <!-- Кнопка для перехода на страницу со всеми играми -->
+        <div class="view-all-container">
+            <a href="games.html" class="btn btn-play">
+                <i class="fas fa-list"></i> Смотреть все игры
+            </a>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <p>© 2025 GamelireAPK. Все права на игры принадлежат их разработчикам.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для скачивания -->
+    <div id="download-modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3><i class="fas fa-exclamation-triangle"></i> Внимание!</h3>
+            <p>Вы собираетесь скачать APK-файл для игры <strong id="modal-game-title"></strong> со стороннего источника.</p>
+            <p>Убедитесь, что доверяете ему. Мы рекомендуем скачивать игры с официального Google Play для вашей безопасности.</p>
+            <div class="modal-buttons">
+                <a id="modal-download-link" class="btn-modal-continue" target="_blank">
+                    <i class="fas fa-download"></i> Продолжить
+                </a>
+                <button id="modal-cancel-btn" class="btn-modal-cancel">
+                    <i class="fas fa-times"></i> Отмена
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html><style>/* Общие стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #f8fff8;
+    color: #333;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+header {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2ecc71;
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    margin-right: 10px;
+}
+
+nav a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+nav a i {
+    margin-right: 5px;
+}
+
+nav a:hover, nav a.active {
+    color: #2ecc71;
+}
+
+/* Главный баннер */
+.hero {
+    background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+    color: white;
+    text-align: center;
+    padding: 4rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Фильтры и сортировка */
+.filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: white;
+    padding: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-box i {
+    position: absolute;
+    left: 12px;
+    color: #7f8c8d;
+}
+
+#search-input {
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    width: 250px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: #2ecc71;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover, .filter-btn.active {
+    background: #2ecc71;
+    color: white;
+    border-color: #2ecc71;
+}
+
+/* Заголовок секции */
+main h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #27ae60;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+main h2:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background: #2ecc71;
+    border-radius: 3px;
+}
+
+/* Контейнер для игр */
+.games-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+/* Карточка игры */
+.game-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.game-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.game-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.game-card:hover .game-image img {
+    transform: scale(1.05);
+}
+
+.game-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.game-info {
+    padding: 1.5rem;
+}
+
+.game-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #2c3e50;
+}
+
+.game-description {
+    color: #7f8c8d;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.game-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: #95a5a6;
+}
+
+.game-meta span {
+    display: flex;
+    align-items: center;
+}
+
+.game-meta i {
+    margin-right: 5px;
+}
+
+.game-rating {
+    color: #f39c12;
+}
+
+.game-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    flex: 1;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn i {
+    margin-right: 8px;
+}
+
+.btn-play {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-play:hover {
+    background-color: #2980b9;
+}
+
+.btn-download {
+    background-color: transparent;
+    border: 2px solid #2ecc71;
+    color: #2ecc71;
+}
+
+.btn-download:hover {
+    background-color: #2ecc71;
+    color: white;
+}
+
+/* Модификации */
+.mod-features {
+    background-color: #f0fff4;
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: 10px;
+    border-left: 4px solid #27ae60;
+}
+
+.mod-features strong {
+    color: #27ae60;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.mod-features ul {
+    padding-left: 20px;
+    margin: 0;
+}
+
+.mod-features li {
+    margin-bottom: 3px;
+    font-size: 0.9rem;
+}
+
+/* Контейнер для кнопки "Смотреть все" */
+.view-all-container {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.view-all-container .btn {
+    display: inline-flex;
+    padding: 1rem 2rem;
+}
+
+/* Подвал */
+footer {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.modal-content h3 {
+    color: #e74c3c;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content h3 i {
+    margin-right: 10px;
+}
+
+.modal-content p {
+    margin-bottom: 1rem;
+    color: #333;
+    line-height: 1.5;
+}
+
+.modal-content p:last-of-type {
+    margin-bottom: 1.5rem;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn-modal-continue {
+    background: #2ecc71;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.btn-modal-continue:hover {
+    background: #27ae60;
+}
+
+.btn-modal-cancel {
+    background: #e74c3c;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.btn-modal-cancel:hover {
+    background: #c0392b;
+}
+
+.btn-modal-continue i, .btn-modal-cancel i {
+    margin-right: 8px;
+}
+
+/* Плавающая кнопка Telegram */
+.floating-telegram {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0088cc;
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(0, 136, 204, 0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+}
+
+.floating-telegram:hover {
+    background: #006699;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 136, 204, 0.4);
+}
+
+.floating-telegram i {
+    margin-right: 8px;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.game-card {
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box {
+        width: 100%;
+    }
+    
+    #search-input {
+        width: 100%;
+    }
+    
+    .filter-buttons {
+        justify-content: center;
+    }
+    
+    .games-container {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero p {
+        font-size: 1rem;
+    }
+    
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav a {
+        margin-left: 0;
+    }
+    
+    .modal-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .games-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-buttons {
+        flex-direction: column;
+    }
+    
+    .modal-content {
+        margin: 0 1rem;
+        padding: 1.5rem;
+    }
+    
+    .floating-telegram {
+        bottom: 10px;
+        right: 10px;
+        padding: 0.8rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+}
+.page-header {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.page-header h1 {
+    color: #27ae60;
+    margin-bottom: 0.5rem;
+}
+
+.page-header h1 i {
+    margin-right: 10px;
+}
+
+.page-header p {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+}</style><script>// Данные об играх
+const games = [
+    {
+        title: "Stick War: Saga",
+        description: "Масштабная PVP-стратегия в мире стикменов. Создай армию, сражайся с игроками со всего мира и участвуй в эпической битве между Порядком и Хаосом!",
+        version: "2025.4.1912",
+        size: "142 MB",
+        downloads: "64.4k",
+        rating: 4.8,
+        image: "https://i.ibb.co/N6szkBh3/stick-war-saga-cover.jpg",
+        playStoreLink: "https://play.google.com/store/apps/details?id=com.maxgames.stickwar3", 
+        apkDownloadLink: "https://disk.yandex.ru/d/3qu93d50T8UrRQ",
+        modFeatures: ["Все открыто", "Золото, алмазы, маны увеличиваются при тратах"],
+        isPopular: true,
+        isNew: false
+    },
+    {
+        title: "Minecraft",
+        description: "Культовая игра в жанре песочницы, где вы можете строить, исследовать и выживать в бесконечном мире блоков.",
+        version: "1.20.1",
+        size: "150 MB",
+        downloads: "89.5k",
+        rating: 4.9,
+        image: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Minecraft-xbox-one.jpg",
+        playStoreLink: "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe", 
+        apkDownloadLink: "https://disk.yandex.ru/d/k1whCNS9t0SdrA",
+        modFeatures: ["Премиум-версия", "Все скины разблокированы", "Бесконечные ресурсы"],
+        isPopular: true,
+        isNew: false
+    },
+    {
+        title: "Car Eats Car 3: Хищные Машины",
+        description: "Безумные гонки и разрушения в мире машин-хищников. Улучшай свою машину и побеждай всех соперников!",
+        version: "3.3.946",
+        size: "142 MB",
+        downloads: "64.4k",
+        rating: 4.3,
+        image: "https://img.utdstc.com/screen/23f/0c3/23f0c3f57b8e48b56fbe51d6a2b7e2c0d6e632b2c8d7d7b8e9c3d4b8d7e5c3f0:200",
+        playStoreLink: "#", 
+        apkDownloadLink: "#",
+        modFeatures: ["Много денег", "VIP статус", "Бесплатные покупки", "Бессмертие", "Бесконечное топливо и нитро"],
+        isPopular: true,
+        isNew: true
+    },
+    {
+        title: "Hitman Sniper",
+        description: "Стань лучшим снайпером-убийцой. Выполняй сложные задания и устраняй цели с идеальной точностью.",
+        version: "1.17.12",
+        size: "658 MB",
+        downloads: "19.1k",
+        rating: 4.7,
+        image: "https://img.utdstc.com/screen/23f/0c3/23f0c3f57b8e48b56fbe51d6a2b7e2c0d6e632b2c8d7d7b8e9c3d4b8d7e5c3f0:200",
+        playStoreLink: "#", 
+        apkDownloadLink: "#",
+        modFeatures: ["Бесконечные деньги", "Все оружие открыто", "Полная версия"],
+        isPopular: false,
+        isNew: true
+    },
+    {
+        title: "Grim Soul: Dark Survival",
+        description: "Мрачная survival RPG в мире наполненном тьмой и опасностями. Выживай, создавай укрытие и сражайся с монстрами.",
+        version: "7.6.2",
+        size: "491 MB",
+        downloads: "31.8k",
+        rating: 4.5,
+        image: "https://img.utdstc.com/screen/23f/0c3/23f0c3f57b8e48b56fbe51d6a2b7e2c0d6e632b2c8d7d7b8e9c3d4b8d7e5c3f0:200",
+        playStoreLink: "#", 
+        apkDownloadLink: "#",
+        modFeatures: ["Меню с читами", "Все открыто", "Бесплатный крафт", "Увеличение предметов", "Бессмертие"],
+        isPopular: true,
+        isNew: false
+    },
+    {
+        title: "Alien Invasion: RPG Idle Space",
+        description: "Захватывающая idle-RPG о вторжении инопланетян. Развивай свою базу, улучшай армию и покори космос.",
+        version: "4.25.00",
+        size: "201 MB",
+        downloads: "71.1k",
+        rating: 4.2,
+        image: "https://img.utdstc.com/screen/23f/0c3/23f0c3f57b8e48b56fbe51d6a2b7e2c0d6e632b2c8d7d7b8e9c3d4b8d7e5c3f0:200",
+        playStoreLink: "#", 
+        apkDownloadLink: "#",
+        modFeatures: ["Бесконечные ресурсы", "Мгновенное строительство", "Все улучшения разблокированы"],
+        isPopular: false,
+        isNew: true
+    }
+];
+
+// Функция для отрисовки карточек игр
+function renderGames(filter = 'all') {
+    const gamesContainer = document.getElementById('games-container');
+    
+    if (!gamesContainer) {
+        console.error('Элемент с id "games-container" не найден!');
+        return;
+    }
+    
+    // Очищаем контейнер
+    gamesContainer.innerHTML = '';
+    
+    // Фильтрация игр
+    let filteredGames = games;
+    
+    if (filter === 'popular') {
+        filteredGames = games.filter(game => game.isPopular);
+    } else if (filter === 'new') {
+        filteredGames = games.filter(game => game.isNew);
+    }
+    
+    // Отрисовываем игры
+    filteredGames.forEach((game, index) => {
+        const gameCard = document.createElement('div');
+        gameCard.classList.add('game-card');
+        gameCard.style.animationDelay = `${index * 0.1}s`;
+        
+        // Создаем HTML для рейтинга (звездочки)
+        let ratingStars = '';
+        const fullStars = Math.floor(game.rating);
+        const hasHalfStar = game.rating % 1 >= 0.5;
+        
+        for (let i = 0; i < 5; i++) {
+            if (i < fullStars) {
+                ratingStars += '<i class="fas fa-star"></i>';
+            } else if (i === fullStars && hasHalfStar) {
+                ratingStars += '<i class="fas fa-star-half-alt"></i>';
+            } else {
+                ratingStars += '<i class="far fa-star"></i>';
+            }
+        }
+        
+        // Создаем HTML для модификаций
+        let modFeaturesHTML = '';
+        if (game.modFeatures && game.modFeatures.length > 0) {
+            modFeaturesHTML = `
+                <div class="mod-features">
+                    <strong>Мод функции:</strong>
+                    <ul>
+                        ${game.modFeatures.map(feature => `<li>${feature}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+        }
+        
+        gameCard.innerHTML = `
+            <div class="game-image">
+                <img src="${game.image}" alt="${game.title}" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%22300%22%20height%3D%22200%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20200%22%20preserveAspectRatio%3D%22none%22%3E%3Cdefs%3E%3Cstyle%20type%3D%22text%2Fcss%22%3E%23holder_17b8b7a7ef4%20text%20%7B%20fill%3A%23999%3Bfont-weight%3Anormal%3Bfont-family%3AArial%2C%20Helvetica%2C%20Open%20Sans%2C%20sans-serif%2C%20monospace%3Bfont-size%3A15pt%20%7D%20%3C%2Fstyle%3E%3C%2Fdefs%3E%3Cg%20id%3D%22holder_17b8b7a7ef4%22%3E%3Crect%20width%3D%22300%22%20height%3D%22200%22%20fill%3D%22%23f5f5f5%22%3E%3C%2Frect%3E%3Cg%3E%3Ctext%20x%3D%22110%22%20y%3D%22110%22%3E${game.title}%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E'">
+                ${game.isNew ? '<div class="game-badge">NEW</div>' : ''}
+            </div>
+            <div class="game-info">
+                <h3 class="game-title">${game.title}</h3>
+                <p class="game-description">${game.description}</p>
+                ${modFeaturesHTML}
+                <div class="game-meta">
+                    <span><i class="fas fa-download"></i> ${game.downloads}</span>
+                    <span><i class="fas fa-database"></i> ${game.size}</span>
+                    <span class="game-rating">${ratingStars} ${game.rating}</span>
+                </div>
+                <div class="game-buttons">
+                    <a href="${game.playStoreLink}" target="_blank" class="btn btn-play">
+                        <i class="fab fa-google-play"></i> Google Play
+                    </a>
+                    <a href="#" class="btn btn-download download-btn" 
+                       data-title="${game.title}" 
+                       data-link="${game.apkDownloadLink}">
+                        <i class="fas fa-download"></i> Скачать APK
+                    </a>
+                </div>
+            </div>
+        `;
+        
+        gamesContainer.appendChild(gameCard);
+    });
+    
+    // Добавляем обработчики событий для кнопок скачивания
+    document.querySelectorAll('.download-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const title = this.getAttribute('data-title');
+            const link = this.getAttribute('data-link');
+            createDownloadModal(title, link);
+        });
+    });
+}
+
+// Функция для создания модального окна
+function createDownloadModal(gameTitle, downloadLink) {
+    const modal = document.getElementById('download-modal');
+    const modalTitle = document.getElementById('modal-game-title');
+    const modalLink = document.getElementById('modal-download-link');
+    const cancelBtn = document.getElementById('modal-cancel-btn');
+    const closeBtn = document.querySelector('.modal-close');
+    
+    // Устанавливаем данные в модальное окно
+    modalTitle.textContent = gameTitle;
+    modalLink.href = downloadLink;
+    
+    // Показываем модальное окно
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // Блокируем прокрутку фона
+    
+    // Обработчик для кнопки отмены
+    cancelBtn.onclick = function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Восстанавливаем прокрутку
+    };
+    
+    // Обработчик для кнопки закрытия
+    closeBtn.onclick = function() {
+        modal.style.display = 'none';
+        document.body.style.overflow = ''; // Восстанавливаем прокрутку
+    };
+    
+    // Закрытие модального окна при клике вне его
+    modal.onclick = function(e) {
+        if (e.target === modal) {
+            modal.style.display = 'none';
+            document.body.style.overflow = ''; // Восстанавливаем прокрутку
+        }
+    };
+}
+
+// Функция для поиска игр
+function setupSearch() {
+    const searchInput = document.getElementById('search-input');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const gamesContainer = document.getElementById('games-container');
+            
+            if (!gamesContainer) return;
+            
+            const gameCards = gamesContainer.querySelectorAll('.game-card');
+            
+            gameCards.forEach(card => {
+                const title = card.querySelector('.game-title').textContent.toLowerCase();
+                const description = card.querySelector('.game-description').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    }
+}
+
+// Функция для настройки фильтров
+function setupFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            // Убираем активный класс у всех кнопок
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Добавляем активный класс текущей кнопке
+            this.classList.add('active');
+            
+            // Получаем тип фильтра
+            const filterType = this.getAttribute('data-filter');
+            
+            // Отрисовываем игры с учетом фильтра
+            renderGames(filterType);
+        });
+    });
+}
+
+// Инициализация при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Страница загружена, запускаем отрисовку игр...');
+    
+    // Отрисовываем игры
+    renderGames();
+    
+    // Настраиваем поиск
+    setupSearch();
+    
+    // Настраиваем фильтры
+    setupFilters();
+});</script>
